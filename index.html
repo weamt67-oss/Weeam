@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الجامعة الإسلامية مينيسوتا</title>
+
+<style>
+    body{
+        font-family: Tahoma, Arial, sans-serif;
+        margin:0;
+        background:#b58bff; /* بنفسجي فاتح */
+    }
+    .wrapper{
+        width:90%;
+        margin:0 auto 40px auto;
+    }
+
+    /* زر اللغة (كرة أرضية) */
+    .top-bar{
+        padding:10px 0;
+        display:flex;
+        justify-content:flex-start;
+    }
+    .lang-toggle{
+        border:none;
+        padding:6px 14px;
+        border-radius:20px;
+        background:#fdfdfd;
+        box-shadow:0 0 5px rgba(0,0,0,0.25);
+        font-size:14px;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        gap:6px;
+    }
+    .lang-toggle .icon{
+        font-size:17px;
+    }
+
+    /* صندوق الشعار (اختيار رقم 3) */
+    .logo-box{
+        background:#a87cff;
+        border-radius:14px;
+        padding:18px;
+        text-align:center;
+        margin-bottom:22px;
+    }
+    .logo-img{
+        max-width:260px;
+        width:70%;
+        height:auto;
+        display:block;
+        margin:0 auto;
+    }
+
+    h2,h3,p,label{
+        color:white;
+    }
+
+    .box{
+        background:#ffd6f2; /* وردي فاتح */
+        padding:15px;
+        margin-top:15px;
+        border-radius:10px;
+        font-size:18px;
+    }
+
+    table{
+        width:100%;
+        background:#ffd6f2;
+        border-collapse:collapse;
+        border-radius:10px;
+        overflow:hidden;
+        margin-top:15px;
+        font-size:18px;
+    }
+    th{
+        background:#c39eff;
+        color:white;
+        padding:10px;
+    }
+    td{
+        border:1px solid #b493ff;
+        padding:10px;
+        text-align:center;
+    }
+    .icon{
+        width:32px;
+        height:32px;
+    }
+
+    input,select{
+        width:260px;
+        padding:7px;
+        border-radius:5px;
+        border:1px solid #777;
+        margin-bottom:10px;
+        font-family:inherit;
+    }
+    .submit-btn{
+        background:#b493ff;
+        border:none;
+        padding:8px 18px;
+        border-radius:5px;
+        cursor:pointer;
+        font-size:17px;
+        color:white;
+    }
+</style>
+
+<script>
+    let currentLang = "ar";
+
+    function applyLanguage(lang){
+        const arPage = document.getElementById("page-ar");
+        const enPage = document.getElementById("page-en");
+        const html   = document.documentElement;
+        const label  = document.getElementById("langLabel");
+
+        if(lang === "ar"){
+            arPage.style.display = "block";
+            enPage.style.display = "none";
+            html.lang = "ar";
+            html.dir  = "rtl";
+            label.textContent = "العربية";
+        }else{
+            arPage.style.display = "none";
+            enPage.style.display = "block";
+            html.lang = "en";
+            html.dir  = "ltr";
+            label.textContent = "English";
+        }
+        currentLang = lang;
+    }
+
+    function toggleLanguage(){
+        if(currentLang === "ar"){
+            applyLanguage("en");
+        }else{
+            applyLanguage("ar");
+        }
+    }
+
+    window.addEventListener("DOMContentLoaded", function(){
+        applyLanguage("ar"); // يبدأ بالعربي
+    });
+</script>
+</head>
+
+<body>
+<div class="wrapper">
+
+    <!-- زر اللغة -->
+    <div class="top-bar">
+        <button class="lang-toggle" onclick="toggleLanguage()">
+            <span class="icon">🌐</span>
+            <span id="langLabel">العربية</span>
+        </button>
+    </div>
+
+    <!-- ========== الصفحة العربية ========== -->
+    <div id="page-ar">
+        <!-- صندوق الشعار -->
+        <div class="logo-box">
+            <img src="https://i.postimg.cc/5X8y2zPS/IMG-4231.jpg" alt="شعار الجامعة" class="logo-img">
+        </div>
+
+        <h2>قسم تكنولوجيا المعلومات</h2>
+        <p>
+            يوفر القسم برامج دراسية تُجهز الطلاب بالمعرفة والمهارات اللازمة لمواكبة التطور في عالم التقنية.
+        </p>
+
+        <div class="box">
+            <h3>المواد التي يتم تدريسها:</h3>
+            • أساسيات البرمجة<br>
+            • أنظمة الشبكات<br>
+            • تطوير الويب<br>
+            • تصميم قواعد البيانات
+        </div>
+
+        <div class="box">
+            <h3>التخصصات المتاحة:</h3>
+            • الذكاء الاصطناعي<br>
+            • تطوير التطبيقات<br>
+            • أمن المعلومات
+        </div>
+
+        <h2>جدول دوام الجامعة</h2>
+        <table>
+            <tr><th>اليوم</th><th>الوقت</th><th>الحضور</th></tr>
+            <tr>
+                <td>الأحد</td>
+                <td>6 - 5</td>
+                <td><img class="icon" src="https://i.postimg.cc/C1dk3kh8/IMG-4228.jpg" alt="Telegram"></td>
+            </tr>
+            <tr>
+                <td>الإثنين</td>
+                <td>10 - 9</td>
+                <td><img class="icon" src="https://i.postimg.cc/9MzZ6Zmt/IMG-4230.png" alt="Zoom"></td>
+            </tr>
+            <tr>
+                <td>الثلاثاء</td>
+                <td>5 - 4:30</td>
+                <td><img class="icon" src="https://i.postimg.cc/C1dk3kh8/IMG-4228.jpg" alt="Telegram"></td>
+            </tr>
+            <tr>
+                <td>الأربعاء</td>
+                <td>8 - 7</td>
+                <td><img class="icon" src="https://i.postimg.cc/9MzZ6Zmt/IMG-4230.png" alt="Zoom"></td>
+            </tr>
+            <tr>
+                <td>الخميس</td>
+                <td>9 - 8</td>
+                <td><img class="icon" src="https://i.postimg.cc/C1dk3kh8/IMG-4228.jpg" alt="Telegram"></td>
+            </tr>
+        </table>
+
+        <h2>نموذج تسجيل الطالب</h2>
+        <div class="box">
+            <label>اسم الطالب:</label><br>
+            <input type="text"><br>
+
+            <label>رقم الجوال:</label><br>
+            <input type="text"><br>
+
+            <label>البريد الإلكتروني:</label><br>
+            <input type="email"><br>
+
+            <label>تاريخ الميلاد:</label><br>
+            <input type="date"><br>
+
+            <label>التخصص:</label><br>
+            <select>
+                <option>الذكاء الاصطناعي</option>
+                <option>تطوير التطبيقات</option>
+                <option>أمن المعلومات</option>
+            </select><br>
+
+            <button class="submit-btn">تسجيل</button>
+        </div>
+    </div>
+
+    <!-- ========== English page ========== -->
+    <div id="page-en" style="display:none;">
+        <div class="logo-box">
+            <img src="https://i.postimg.cc/5X8y2zPS/IMG-4231.jpg" alt="University Logo" class="logo-img">
+        </div>
+
+        <h2>Information Technology Department</h2>
+        <p>
+            The department offers academic programs that equip students with the knowledge and skills
+            needed to keep up with advances in technology.
+        </p>
+
+        <div class="box">
+            <h3>Courses Offered:</h3>
+            • Introduction to Programming<br>
+            • Networking Systems<br>
+            • Web Development<br>
+            • Database Design
+        </div>
+
+        <div class="box">
+            <h3>Available Specializations:</h3>
+            • Artificial Intelligence<br>
+            • Application Development<br>
+            • Information Security
+        </div>
+
+        <h2>University Schedule</h2>
+        <table>
+            <tr><th>Day</th><th>Time</th><th>Attendance</th></tr>
+            <tr>
+                <td>Sunday</td>
+                <td>5 - 6</td>
+                <td><img class="icon" src="https://i.postimg.cc/C1dk3kh8/IMG-4228.jpg" alt="Telegram"></td>
+            </tr>
+            <tr>
+                <td>Monday</td>
+                <td>9 - 10</td>
+                <td><img class="icon" src="https://i.postimg.cc/9MzZ6Zmt/IMG-4230.png" alt="Zoom"></td>
+            </tr>
+            <tr>
+                <td>Tuesday</td>
+                <td>4:30 - 5</td>
+                <td><img class="icon" src="https://i.postimg.cc/C1dk3kh8/IMG-4228.jpg" alt="Telegram"></td>
+            </tr>
+            <tr>
+                <td>Wednesday</td>
+                <td>7 - 8</td>
+                <td><img class="icon" src="https://i.postimg.cc/9MzZ6Zmt/IMG-4230.png" alt="Zoom"></td>
+            </tr>
+            <tr>
+                <td>Thursday</td>
+                <td>8 - 9</td>
+                <td><img class="icon" src="https://i.postimg.cc/C1dk3kh8/IMG-4228.jpg" alt="Telegram"></td>
+            </tr>
+        </table>
+
+        <h2>Student Registration Form</h2>
+        <div class="box">
+            <label>Student Name:</label><br>
+            <input type="text"><br>
+
+            <label>Mobile Number:</label><br>
+            <input type="text"><br>
+
+            <label>Email Address:</label><br>
+            <input type="email"><br>
+
+            <label>Date of Birth:</label><br>
+            <input type="date"><br>
+
+            <label>Specialization:</label><br>
+            <select>
+                <option>Artificial Intelligence</option>
+                <option>Application Development</option>
+                <option>Information Security</option>
+            </select><br>
+
+            <button class="submit-btn">Register</button>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
